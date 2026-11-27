@@ -15,9 +15,14 @@ run/main_scene="uid://dpxyr84g6xijh"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameState="*res://GameState.gd"
+
 [global_group]
 
 player=""
+coin_display=""
 
 [input]
 

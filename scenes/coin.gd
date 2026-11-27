@@ -1,6 +1,8 @@
 extends Area2D
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		print("+1 coin")
-		queue_free()
+	if not body.is_in_group("player"):
+		return
+	var canvas_layer = get_tree().get_first_node_in_group("coin_display")
+	canvas_layer.add_coin()
+	queue_free()
