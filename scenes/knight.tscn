@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://dl3t660pp0rup"]
+[gd_scene format=3 uid="uid://dl3t660pp0rup"]
 
 [ext_resource type="Script" uid="uid://dmi6fptvbpimd" path="res://scenes/knight.gd" id="1_3i0j8"]
 [ext_resource type="Texture2D" uid="uid://dcpifago8c2rp" path="res://assets/knight.png" id="1_dp28g"]
@@ -130,7 +130,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5fsgc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 10.0
 }, {
@@ -159,7 +159,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nw3uw")
 }],
-"loop": true,
+"loop": 1,
 "name": &"roll",
 "speed": 8.0
 }, {
@@ -212,7 +212,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_o8aj7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 16.0
 }]
@@ -220,14 +220,15 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_dp28g"]
 radius = 6.0
 
-[node name="CharacterBody2D" type="CharacterBody2D" groups=["player"]]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=375998688 groups=["player"]]
+z_index = 5
 script = ExtResource("1_3i0j8")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1500491543]
 sprite_frames = SubResource("SpriteFrames_swm0g")
 animation = &"roll"
 autoplay = "idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1456992020]
 position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_dp28g")
